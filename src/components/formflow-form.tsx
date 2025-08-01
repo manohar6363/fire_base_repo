@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { formSchema, type FormSchema, type SubmissionResult } from '@/lib/types';
+import { submitForm } from '@/ai/flows/submit-flow';
 
 interface FormFlowFormProps {
   onSuccess: (data: SubmissionResult) => void;
@@ -47,33 +48,7 @@ export function FormFlowForm({ onSuccess }: FormFlowFormProps) {
   async function onSubmit(data: FormSchema) {
     setIsLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/submit/', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        console.warn('API call failed. Simulating success for demonstration.');
-        
-        const mockApiResponse = {
-            message: "Submission received successfully (mocked).",
-            prediction: "Based on your message, we predict a positive sentiment."
-        };
-
-        onSuccess({ formData: data, apiResponse: mockApiResponse });
-
-        toast({
-          title: 'Success! (Mocked)',
-          description: 'Your form was submitted and we got a mocked response.',
-        });
-        
-        return;
-      }
-      
-      const apiResponse = await response.json();
+      const apiResponse = await submitForm(data);
 
       onSuccess({ formData: data, apiResponse });
 

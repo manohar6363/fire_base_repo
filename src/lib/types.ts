@@ -17,10 +17,20 @@ export const formSchema = z.object({
 
 export type FormSchema = z.infer<typeof formSchema>;
 
+
+// Types for the AI flow
+export const SubmitFormInputSchema = formSchema;
+export type SubmitFormInput = z.infer<typeof SubmitFormInputSchema>;
+
+export const SubmitFormOutputSchema = z.object({
+    message: z.string().describe("A confirmation message for the user."),
+    prediction: z.string().describe("A prediction or analysis based on the user's message."),
+});
+export type SubmitFormOutput = z.infer<typeof SubmitFormOutputSchema>;
+
+
+// Type for the combined result passed to the results component
 export type SubmissionResult = {
   formData: FormSchema;
-  apiResponse: {
-    message: string;
-    prediction: string;
-  };
+  apiResponse: SubmitFormOutput;
 };
